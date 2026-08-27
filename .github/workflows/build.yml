@@ -1,0 +1,28 @@
+name: Build PurpleNotify RRO KernelSU Module
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: zulu, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+      - name: Build overlay APK and KernelSU zip
+        run: |
+          yes | sdkmanager "platforms;android-35" "build-tools;35.0.0" || true
+          wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip -O /tmp/g.zip
+          unzip -q /tmp/g.zip -d /tmp
+          /tmp/gradle-8.7/bin/gradle assembleDebug
+          mkdir -p dist/system/product/overlay
+          cp app/build/outputs/apk/debug/app-debug.apk dist/system/product/overlay/PurpleNotifyRRO.apk
+          cp ksu/module.prop ksu/service.sh ksu/uninstall.sh dist/
+          chmod 0755 dist/service.sh dist/uninstall.sh
+          cd dist && zip -r ../PurpleNotifyRRO-KernelSU.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PurpleNotifyRRO-KernelSU
+          path: PurpleNotifyRRO-KernelSU.zip

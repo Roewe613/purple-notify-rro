@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.minis.purplenotifyrro">
+    <overlay
+        android:targetPackage="com.android.systemui"
+        android:isStatic="true"
+        android:priority="9999" />
+    <application android:hasCode="false" android:label="紫霞通知资源主题" />
+</manifest>
