@@ -19,8 +19,8 @@ jobs:
           /tmp/gradle-8.7/bin/gradle assembleDebug
           mkdir -p dist/system/product/overlay
           cp app/build/outputs/apk/debug/app-debug.apk dist/system/product/overlay/PurpleNotifyRRO.apk
-          cp ksu/module.prop ksu/service.sh ksu/uninstall.sh dist/
-          chmod 0755 dist/service.sh dist/uninstall.sh
+          cp ksu/module.prop ksu/service.sh ksu/uninstall.sh ksu/action.sh dist/
+          chmod 0755 dist/service.sh dist/uninstall.sh dist/action.sh
           cd dist && zip -r ../PurpleNotifyRRO-KernelSU.zip .
       - uses: actions/upload-artifact@v4
         with:
