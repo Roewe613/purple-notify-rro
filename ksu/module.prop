@@ -1,6 +1,6 @@
 id=purple_notify_rro
 name=紫霞全局通知资源主题
-version=1.1-diagnostic
-versionCode=2
+version=1.2-overlay-diagnostic
+versionCode=3
 author=Roewe613
 description=KernelSU Next SystemUI 紫霞通知背景 RRO（测试版，可禁用恢复）
